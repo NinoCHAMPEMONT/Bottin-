@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bottin — trouvez un professionnel près de chez vous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F5FB;
+    --surface:#FFFFFF;
+    --ink:#10132B;
+    --ink-soft:#5A5F80;
+    --line:#E4E6F5;
+    --primary:#2438D6;
+    --primary-dark:#1A2AA8;
+    --primary-tint:#EBEDFC;
+    --gold:#D9A62B;
+    --green:#1E8E5A;
+    --green-tint:#E6F5EE;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Manrope', sans-serif;}
+  .app{
+    max-width:460px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ===== LOGIN SCREEN ===== */
+  .login-wrap{padding:40px 24px 24px;}
+  .login-brand{
+    font-family:'Manrope', sans-serif;
+    font-weight:800;
+    font-size:26px;
+    letter-spacing:-0.02em;
+    margin-bottom:6px;
+  }
+  .login-brand span{color:var(--primary);}
+  .login-sub{color:var(--ink-soft); font-size:14px; margin:0 0 28px;}
+
+  .role-cards{display:flex; flex-direction:column; gap:12px; margin-bottom:26px;}
+  .role-card{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    border-radius:14px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    cursor:pointer;
+  }
+  .role-card.chosen{border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-tint);}
+  .role-icon{
+    width:42px;height:42px;border-radius:11px;
+    background:var(--primary-tint); color:var(--primary);
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px; flex:none;
+  }
+  .role-title{font-weight:700; font-size:14.5px; margin-bottom:2px;}
+  .role-desc{font-size:12.5px; color:var(--ink-soft);}
+  .role-price{
+    margin-left:auto; text-align:right; flex:none;
+  }
+  .role-price .big{font-weight:800; font-size:15px; color:var(--primary);}
+  .role-price .small{font-size:10.5px; color:var(--ink-soft);}
+
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; font-weight:500;}
+  .field input{
+    width:100%;
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    border-radius:10px;
+    padding:11px 13px;
+    font-family:inherit;
+    font-size:14px;
+    color:var(--ink);
+  }
+  .field input:focus{outline:none; border-color:var(--primary);}
+
+  .btn-block{
+    width:100%;
+    padding:13px 0;
+    border-radius:10px;
+    border:none;
+    font-family:inherit;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .btn-primary-block{background:var(--primary); color:#fff;}
+  .btn-primary-block:disabled{background:#B9C0EF; cursor:not-allowed;}
+  .login-foot{text-align:center; font-size:12.5px; color:var(--ink-soft); margin-top:16px;}
+  .login-foot a{color:var(--primary); font-weight:600; text-decoration:none;}
+
+  /* ===== 2FA ===== */
+  .twofa-wrap{padding:40px 24px 24px; text-align:center;}
+  .twofa-icon{
+    width:56px; height:56px; border-radius:50%; background:var(--primary-tint);
+    color:var(--primary); display:flex; align-items:center; justify-content:center;
+    font-size:24px; margin:0 auto 18px;
+  }
+  .twofa-code{display:flex; gap:8px; justify-content:center; margin:22px 0 6px;}
+  .twofa-code input{
+    width:42px; height:52px; text-align:center; font-size:20px; font-weight:700;
+    border:1.5px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink);
+    font-family:'Manrope';
+  }
+  .twofa-code input:focus{outline:none; border-color:var(--primary);}
+  .twofa-resend{font-size:12.5px; color:var(--ink-soft); margin:14px 0 24px;}
+  .twofa-resend a{color:var(--primary); font-weight:600; text-decoration:none;}
+  .security-note{
+    display:flex; gap:8px; align-items:flex-start; text-align:left;
+    background:var(--green-tint); border-radius:11px; padding:12px 14px; margin-top:4px;
+    font-size:11.5px; color:var(--ink-soft); line-height:1.5;
+  }
+  .security-note b{color:var(--green);}
+
+  /* ===== SHARED TOPBAR (search screen) ===== */
+  .topbar{padding:18px 18px 0;}
+  .brand{display:flex; align-items:baseline; gap:8px; margin-bottom:4px;}
+  .brand-mark{font-family:'Manrope', sans-serif; font-weight:800; font-size:21px; letter-spacing:-0.01em;}
+  .brand-mark span{color:var(--primary);}
+  .brand-sub{font-size:12.5px; color:var(--ink-soft); margin:0 0 16px;}
+
+  .search-box{
+    background:var(--surface);
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:11px 13px;
+    display:flex;
+    gap:10px;
+    box-shadow:0 2px 10px rgba(16,19,43,.04);
+  }
+  .search-field{flex:1;}
+  .search-field label{display:block; font-size:10.5px; text-transform:uppercase; color:var(--ink-soft); letter-spacing:.04em; margin-bottom:2px;}
+  .search-field input{border:none; background:transparent; font-family:inherit; font-size:14.5px; color:var(--ink); width:100%; padding:0;}
+  .search-field input:focus{outline:none;}
+  .search-divider{width:1px; background:var(--line);}
+  .search-go{background:var(--primary); color:#fff; border:none; border-radius:9px; padding:0 15px; font-weight:700; font-size:13px; cursor:pointer; align-self:center;}
+
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:14px 18px 12px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{flex:none; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); padding:7px 13px; border-radius:100px; font-size:13px; cursor:pointer; white-space:nowrap;}
+  .chip.active{background:var(--primary); color:#fff; border-color:var(--primary);}
+
+  .view-toggle{display:flex; margin:0 18px 14px; border:1.5px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface);}
+  .view-toggle button{flex:1; padding:9px 0; background:transparent; border:none; font-family:inherit; font-size:13.5px; font-weight:600; color:var(--ink-soft); cursor:pointer; border-right:1.5px solid var(--line);}
+  .view-toggle button:last-child{border-right:none;}
+  .view-toggle button.active{background:var(--primary); color:#fff;}
+
+  .results-count{padding:0 18px 6px; font-size:12.5px; color:var(--ink-soft);}
+  .pro-list{padding:0 18px;}
+  .pro-row{
+    display:flex; gap:12px; padding:14px; margin-bottom:10px;
+    background:var(--surface); border:1px solid var(--line); border-radius:13px; cursor:pointer;
+  }
+  .pro-avatar{width:50px;height:50px;border-radius:11px;background:var(--primary-tint);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:'Manrope',serif;font-weight:700;font-size:18px;flex:none;}
+  .pro-info{flex:1; min-width:0;}
+  .pro-name{font-weight:700; font-size:14.5px; margin-bottom:1px;}
+  .pro-job{font-size:12.5px; color:var(--ink-soft); margin-bottom:5px;}
+  .pro-meta{font-size:12px; color:var(--ink-soft); display:flex; align-items:center; gap:5px; flex-wrap:wrap;}
+  .stars{color:var(--gold); font-weight:700;}
+  .pro-tag{display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:6px; margin-top:6px;}
+  .tag-devis{background:var(--primary-tint); color:var(--primary-dark);}
+  .tag-resa{background:var(--green-tint); color:var(--green);}
+  .chevron{align-self:center; color:var(--line); font-size:18px;}
+
+  .map-wrap{padding:0 18px 20px;}
+  .map-svg-frame{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#E8EAF7;}
+  .map-pin-label{font-family:'Inter'; font-size:9px; font-weight:700;}
+  .map-sheet{margin-top:10px; border:1.5px solid var(--line); border-radius:13px; background:var(--surface); padding:12px; display:none; gap:12px;}
+  .map-sheet.show{display:flex;}
+
+  .profile-header{height:150px; background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); position:relative;}
+  .back-btn, .fav-btn{position:absolute; top:16px; width:34px;height:34px; border-radius:50%; background:rgba(255,255,255,.95); border:none; display:flex;align-items:center;justify-content:center; cursor:pointer; font-size:16px;}
+  .back-btn{left:16px;} .fav-btn{right:16px;}
+  .profile-card{background:var(--bg); margin:-28px 18px 0; border-radius:14px; padding:16px 16px 4px; position:relative;}
+  .profile-name{font-size:20px; font-weight:800; margin:0 0 2px; font-family:'Manrope';}
+  .profile-job{color:var(--ink-soft); font-size:13.5px; margin-bottom:8px;}
+  .profile-meta-row{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft); margin-bottom:14px; flex-wrap:wrap;}
+  .zone-pill{background:var(--primary-tint); color:var(--primary-dark); font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:7px;}
+
+  .tabs{display:flex; border-bottom:1.5px solid var(--line); padding:0 18px; gap:20px;}
+  .tab{padding:10px 0 9px; font-size:13.5px; font-weight:600; color:var(--ink-soft); border-bottom:2px solid transparent; cursor:pointer;}
+  .tab.active{color:var(--ink); border-color:var(--primary);}
+  .tab-panel{padding:16px 18px 100px; display:none;}
+  .tab-panel.active{display:block;}
+  .tab-panel p{font-size:13.5px; line-height:1.6; color:var(--ink); margin:0 0 14px;}
+
+  .service-row{display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:11px; margin-bottom:8px;}
+  .service-name{font-size:13.5px; font-weight:600;}
+  .service-dur{font-size:11.5px; color:var(--ink-soft);}
+  .service-price{font-size:13.5px; font-weight:700; color:var(--primary-dark); white-space:nowrap;}
+
+  .review{padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:11px; margin-bottom:8px;}
+  .review-top{display:flex; justify-content:space-between; margin-bottom:4px;}
+  .review-name{font-size:13px; font-weight:700;}
+  .review-text{font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0;}
+
+  .gallery{display:flex; gap:8px; margin-bottom:14px;}
+  .gallery div{flex:1; height:64px; border-radius:10px; background:var(--primary-tint);}
+
+  .action-bar{position:sticky; bottom:0; background:var(--surface); border-top:1.5px solid var(--line); padding:12px 18px; display:flex; gap:10px;}
+  .btn-primary, .btn-secondary{flex:1; padding:12px 0; border-radius:10px; font-family:inherit; font-weight:700; font-size:13.5px; border:none; cursor:pointer;}
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-secondary{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+
+  .modal-overlay{position:fixed; inset:0; background:rgba(16,19,43,.5); display:none; align-items:flex-end; justify-content:center; z-index:20;}
+  .modal-overlay.show{display:flex;}
+  .modal-sheet{background:var(--bg); width:100%; max-width:460px; border-radius:18px 18px 0 0; padding:20px 18px 24px;}
+  .modal-sheet h3{margin:0 0 4px; font-size:17px; font-family:'Manrope';}
+  .modal-sheet .sub{font-size:12.5px; color:var(--ink-soft); margin-bottom:16px;}
+  .modal-sheet textarea, .modal-sheet input{width:100%; border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:13.5px; color:var(--ink); margin-bottom:10px;}
+  .modal-sheet textarea{min-height:70px; resize:none;}
+  .modal-close{background:transparent; border:none; color:var(--ink-soft); font-size:13px; text-decoration:underline; cursor:pointer; display:block; margin-top:6px;}
+
+  /* ===== COMPANY PROFILE ===== */
+  .profile-form{padding:4px 18px 24px;}
+  .field-hint{font-size:11px; color:var(--ink-soft); margin:-6px 0 12px;}
+  .field-row{display:flex; gap:10px;}
+  .field-row .field{flex:1;}
+  select.field-select{
+    width:100%; border:1.5px solid var(--line); background:var(--surface);
+    border-radius:10px; padding:11px 13px; font-family:inherit; font-size:14px; color:var(--ink);
+  }
+  .logo-upload{
+    display:flex; align-items:center; gap:12px; margin-bottom:16px;
+    padding:12px; border:1.5px dashed var(--line); border-radius:12px; background:var(--surface);
+  }
+  .logo-upload .logo-circle{
+    width:48px; height:48px; border-radius:50%; background:var(--primary-tint);
+    color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:20px; flex:none;
+  }
+  .logo-upload .logo-text{font-size:12px; color:var(--ink-soft);}
+  .logo-upload .logo-text b{color:var(--ink); display:block; font-size:13px; margin-bottom:1px;}
+
+  .form-section-title{
+    font-size:13px; font-weight:700; margin:18px 0 4px;
+  }
+  .form-section-hint{font-size:11.5px; color:var(--ink-soft); margin:0 0 10px;}
+  .photo-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:6px;
+  }
+  .photo-slot{
+    aspect-ratio:1/1; border-radius:11px; border:1.5px dashed var(--line);
+    background:var(--surface); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:4px; cursor:pointer;
+    color:var(--ink-soft); font-size:10.5px; text-align:center;
+  }
+  .photo-slot .plus{font-size:20px; color:var(--primary); line-height:1;}
+  .photo-slot.filled{
+    border-style:solid; background:var(--primary-tint); color:var(--primary-dark); position:relative;
+  }
+  .photo-slot.filled .remove{
+    position:absolute; top:4px; right:4px; width:18px; height:18px; border-radius:50%;
+    background:rgba(16,19,43,.55); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:11px;
+  }
+
+  /* ===== PRO PLANS ===== */
+  .pro-topbar{padding:20px 18px 6px; display:flex; align-items:center; gap:12px;}
+  .pro-topbar h2{font-size:18px; margin:0;}
+  .plan-list{padding:14px 18px; display:flex; flex-direction:column; gap:12px;}
+  .plan-card{border:1.5px solid var(--line); background:var(--surface); border-radius:14px; padding:16px; cursor:pointer; position:relative;}
+  .plan-card.featured{border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-tint);}
+  .plan-badge{position:absolute; top:-10px; right:16px; background:var(--primary); color:#fff; font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:6px;}
+  .plan-name{font-weight:800; font-size:15px; font-family:'Manrope'; margin-bottom:2px;}
+  .plan-price{font-size:22px; font-weight:800; color:var(--primary); font-family:'Manrope'; margin-bottom:8px;}
+  .plan-price span{font-size:12px; color:var(--ink-soft); font-weight:500;}
+  .plan-feats{list-style:none; padding:0; margin:0; font-size:12.5px; color:var(--ink-soft); line-height:1.9;}
+  .plan-feats li:before{content:"✓ "; color:var(--green); font-weight:700;}
+  .plan-feats li.missing{color:#B7BAD1;}
+  .plan-feats li.missing:before{content:"✕ "; color:#B7BAD1; font-weight:700;}
+  .plan-upsell{
+    margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);
+    font-size:11.5px; color:var(--primary-dark); font-weight:600;
+  }
+
+  /* ===== PAYMENT ===== */
+  .pay-summary{margin:0 18px 16px; background:var(--surface); border:1.5px solid var(--line); border-radius:13px; padding:14px 16px;}
+  .pay-summary-row{display:flex; justify-content:space-between; font-size:13.5px; padding:6px 0;}
+  .pay-summary-row.total{border-top:1px solid var(--line); margin-top:4px; padding-top:10px; font-weight:800;}
+  .stripe-badge{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-soft); margin:14px 18px 10px;}
+  .stripe-badge b{color:#635BFF;}
+  .card-row{display:flex; gap:10px;}
+  .card-row .field{flex:1;}
+  .pay-form{padding:0 18px 24px;}
+
+  /* ===== PRO DASHBOARD TEASER ===== */
+  .dash-hero{margin:20px 18px; background:linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius:16px; padding:20px; color:#fff;}
+  .dash-hero .sub{font-size:12.5px; opacity:.85; margin-bottom:4px;}
+  .dash-hero .amt{font-size:24px; font-weight:800; font-family:'Manrope';}
+  .dash-stats{display:flex; gap:10px; padding:0 18px 18px;}
+  .dash-stat{flex:1; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center;}
+  .dash-stat .num{font-size:18px; font-weight:800; font-family:'Manrope'; color:var(--primary);}
+  .dash-stat .lbl{font-size:10.5px; color:var(--ink-soft); margin-top:2px;}
+
+  /* ===== CALENDAR ===== */
+  .cal-month-nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:4px 18px 12px;
+  }
+  .cal-month-nav button{
+    width:32px; height:32px; border-radius:9px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink); font-size:16px; cursor:pointer;
+  }
+  #cal-month-label{font-family:'Manrope'; font-weight:700; font-size:14.5px;}
+
+  .cal-grid{
+    display:grid; grid-template-columns:repeat(7, 1fr); gap:4px;
+    padding:0 18px 6px;
+  }
+  .cal-dow{
+    text-align:center; font-size:10px; font-weight:700; color:var(--ink-soft);
+    text-transform:uppercase; padding-bottom:4px;
+  }
+  .cal-day-cell{
+    aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border-radius:9px; font-size:12.5px; color:var(--ink); cursor:pointer; position:relative;
+    background:var(--surface); border:1px solid transparent;
+  }
+  .cal-day-cell.outside{ color:#C6C9E0; cursor:default; background:transparent; }
+  .cal-day-cell.today{ border-color:var(--primary); font-weight:700; }
+  .cal-day-cell.selected{ background:var(--primary); color:#fff; font-weight:700; }
+  .cal-dot{
+    width:4px; height:4px; border-radius:50%; background:var(--primary); margin-top:3px;
+  }
+  .cal-day-cell.selected .cal-dot{ background:#fff; }
+
+  .cal-selected-label{
+    padding:14px 18px 6px; font-family:'Manrope'; font-weight:700; font-size:14px; text-transform:capitalize;
+  }
+
+  .cal-list{padding:0 18px 110px;}
+  .cal-slot{display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line);}
+  .cal-slot:first-child{border-top:none;}
+  .cal-slot-time{width:46px; flex:none; font-size:12.5px; font-weight:700; color:var(--ink-soft); padding-top:2px;}
+  .cal-slot-content{flex:1;}
+  .cal-slot-empty{
+    border:1.5px dashed var(--line); border-radius:11px; padding:10px 12px;
+    color:var(--ink-soft); font-size:12.5px; cursor:pointer; display:flex; align-items:center; gap:6px;
+  }
+  .cal-slot-empty:hover{border-color:var(--primary); color:var(--primary);}
+  .cal-slot-booked{
+    background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:10px 12px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .cal-slot-booked .client{font-size:13px; font-weight:700;}
+  .cal-slot-booked .service{font-size:11.5px; color:var(--ink-soft); margin-top:1px;}
+  .cal-remove{background:none; border:none; color:var(--ink-soft); font-size:13px; cursor:pointer; flex:none; padding:4px;}
+  .booking-tag{display:inline-block; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:5px; margin-top:4px;}
+  .booking-tag.site{background:var(--primary-tint); color:var(--primary-dark);}
+  .booking-tag.manuel{background:#F1EADB; color:#8A6A1F;}
+
+  .cal-fab{
+    position:sticky; bottom:0; padding:12px 18px; background:var(--surface);
+    border-top:1.5px solid var(--line);
+  }
+
+  .screen{display:none;}
+  .screen.active{display:block;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== LOGIN / SELECTION SCREEN ===================== -->
+  <div class="screen active" id="screen-login">
+    <div class="login-wrap">
+      <div class="login-brand">Le <span>Bottin</span></div>
+      <p class="login-sub">Connectez-vous pour continuer</p>
+
+      <div class="role-cards">
+        <div class="role-card chosen" id="role-client" onclick="chooseRole('client')">
+          <div class="role-icon">👤</div>
+          <div>
+            <div class="role-title">Espace Client</div>
+            <div class="role-desc">Recherche, contact, devis</div>
+          </div>
+          <div class="role-price"><div class="big">Gratuit</div><div class="small">sans abonnement</div></div>
+        </div>
+        <div class="role-card" id="role-pro" onclick="chooseRole('pro')">
+          <div class="role-icon">🛠️</div>
+          <div>
+            <div class="role-title">Espace Professionnel</div>
+            <div class="role-desc">Visibilité, demandes, réservations</div>
+          </div>
+          <div class="role-price"><div class="big">Abonnement</div><div class="small">mensuel</div></div>
+        </div>
+      </div>
+
+      <div class="field"><label>E-mail</label><input placeholder="vous@exemple.fr"></div>
+      <div class="field"><label>Mot de passe</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-block btn-primary-block" onclick="loginAs()">Se connecter</button>
+      <p class="login-foot">Pas encore de compte ? <a onclick="loginAs()">Créer un compte</a></p>
+    </div>
+  </div>
+
+  <!-- ===================== VÉRIFICATION 2FA ===================== -->
+  <div class="screen" id="screen-2fa">
+    <div class="twofa-wrap">
+      <div class="twofa-icon">🔐</div>
+      <h2 style="margin:0 0 6px; font-size:18px;">Vérification en 2 étapes</h2>
+      <p style="font-size:13px; color:var(--ink-soft); margin:0;">Entrez le code à 6 chiffres envoyé par SMS au <b>votre téléphone</b></p>
+
+      <div class="twofa-code">
+        <input maxlength="1" inputmode="numeric" onkeyup="autoAdvance(this)">
+        <input maxlength="1" inputmode="numeric" onkeyup="autoAdvance(this)">
+        <input maxlength="1" inputmode="numeric" onkeyup="autoAdvance(this)">
+        <input maxlength="1" inputmode="numeric" onkeyup="autoAdvance(this)">
+        <input maxlength="1" inputmode="numeric" onkeyup="autoAdvance(this)">
+        <input maxlength="1" inputmode="numeric" onkeyup="autoAdvance(this)">
+      </div>
+      <p class="twofa-resend">Rien reçu ? <a onclick="showToast('Nouveau code envoyé')">Renvoyer le code</a></p>
+
+      <button class="btn-block btn-primary-block" onclick="confirmTwoFA()">Vérifier et continuer</button>
+
+      <div class="security-note">
+        <span>✅</span>
+        <span><b>Connexion chiffrée.</b> Ce code confirme que c'est bien vous qui vous connectez, même si votre mot de passe était compromis.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SEARCH SCREEN (espace client) ===================== -->
+  <div class="screen" id="screen-search">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">Le <span>Bottin</span></span></div>
+      <p class="brand-sub">Trouvez un artisan ou un professionnel près de chez vous</p>
+      <div class="search-box">
+        <div class="search-field"><label>Métier</label><input value="Plombier / Électricien" id="search-job"></div>
+        <div class="search-divider"></div>
+        <div class="search-field"><label>Où</label><input value="Doubs (25)"></div>
+        <button class="search-go" onclick="renderList();showToast()">Chercher</button>
+      </div>
+    </div>
+
+    <div class="chips"><button class="chip active" data-filter="all">Tous</button><button class="chip" data-filter="plomberie">Plomberie</button><button class="chip" data-filter="electricite">Électricité</button></div>
+
+    <div class="view-toggle">
+      <button class="active" id="btn-list-view" onclick="setView('list')">Liste</button>
+      <button id="btn-map-view" onclick="setView('map')">Carte</button>
+    </div>
+
+    <div id="view-list">
+      <p class="results-count" id="results-count"></p>
+      <div class="pro-list" id="pro-list"></div>
+    </div>
+
+    <div id="view-map" style="display:none;">
+      <div class="map-wrap">
+        <div class="map-svg-frame">
+          <svg id="map-svg" viewBox="0 0 400 300" width="100%" height="300"></svg>
+          <div id="gmap" style="display:none;height:340px;"></div>
+        </div>
+        <div class="map-sheet" id="map-sheet"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PROFILE SCREEN ===================== -->
+  <div class="screen" id="screen-profile">
+    <div class="profile-header">
+      <button class="back-btn" onclick="goTo('screen-search')">←</button>
+      <button class="fav-btn" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+    </div>
+    <div class="profile-card">
+      <h2 class="profile-name" id="p-name">Nicolas Ferreira</h2>
+      <p class="profile-job" id="p-job">Plombier chauffagiste</p>
+      <div class="profile-meta-row">
+        <span class="stars" id="p-rating">★ 4.8</span><span id="p-reviews">(32 avis)</span>
+        <span class="zone-pill" id="p-zone">Intervient à 20 km de Besançon</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="setTab('presentation')">Présentation</div>
+      <div class="tab" onclick="setTab('services')">Services</div>
+      <div class="tab" onclick="setTab('avis')">Avis</div>
+    </div>
+    <div class="tab-panel active" id="tab-presentation">
+      <p id="p-desc"></p>
+      <p><strong>Horaires :</strong> <span id="p-hours"></span></p>
+      <p><strong>Adresse :</strong> <span id="p-addr"></span></p>
+      <p><strong>Téléphone :</strong> <a id="p-phone" style="color:var(--primary);font-weight:600;text-decoration:none;"></a></p>
+    </div>
+    <div class="tab-panel" id="tab-services">
+      <p style="font-size:12px;color:var(--ink-soft);">Prestations courantes du métier, à confirmer directement avec le professionnel.</p>
+      <div id="p-services"></div>
+    </div>
+    <div class="tab-panel" id="tab-avis"></div>
+    <div class="action-bar">
+      <button class="btn-secondary" onclick="callPro()">Appeler</button>
+      <button class="btn-primary" onclick="openModal()">Demander un devis</button>
+    </div>
+  </div>
+
+  <!-- ===================== PRO: PROFIL ENTREPRISE ===================== -->
+  <div class="screen" id="screen-company-profile">
+    <div class="pro-topbar">
+      <button class="back-btn" style="position:static;" onclick="goTo('screen-login')">←</button>
+      <h2>Profil de votre entreprise</h2>
+    </div>
+    <p style="padding:0 18px; font-size:12.5px; color:var(--ink-soft); margin-top:4px;">Ces informations apparaîtront sur votre fiche publique et servent à vérifier votre entreprise.</p>
+
+    <div class="profile-form">
+      <div class="logo-upload">
+        <div class="logo-circle">🏢</div>
+        <div class="logo-text"><b>Ajouter un logo</b>Format carré recommandé, JPG ou PNG</div>
+      </div>
+
+      <div class="field"><label>Nom de l'entreprise</label><input placeholder="Nom de votre entreprise"></div>
+
+      <div class="field">
+        <label>Numéro SIREN</label>
+        <input placeholder="9 chiffres, ex : 123 456 789" maxlength="11">
+      </div>
+      <p class="field-hint">Utilisé pour vérifier l'existence légale de l'entreprise (base INSEE/Sirene). Le SIRET complet pourra être demandé pour l'établissement.</p>
+
+      <div class="field">
+        <label>Forme juridique</label>
+        <select class="field-select">
+          <option>Auto-entrepreneur / Micro-entreprise</option>
+          <option>EI (Entreprise Individuelle)</option>
+          <option>EURL</option>
+          <option>SARL</option>
+          <option>SAS / SASU</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Métier principal</label>
+        <select class="field-select"><option>Plomberie</option><option>Électricité</option></select>
+      </div>
+
+      <div class="field"><label>Adresse</label><input placeholder="Numéro et nom de rue"></div>
+      <div class="field-row">
+        <div class="field"><label>Code postal</label><input placeholder="25000"></div>
+        <div class="field"><label>Ville</label><input placeholder="Besançon"></div>
+      </div>
+      <div class="field"><label>Zone d'intervention</label><input placeholder="ex : 20 km autour de Besançon"></div>
+
+      <div class="field-row">
+        <div class="field"><label>Téléphone</label><input placeholder="06 12 34 56 78"></div>
+        <div class="field"><label>N° TVA (optionnel)</label><input placeholder="FR..."></div>
+      </div>
+
+      <div class="field"><label>Présentation courte</label><textarea placeholder="Décrivez votre activité, votre expérience, vos spécialités..." style="width:100%; min-height:70px; border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:11px 13px; font-family:inherit; font-size:14px; color:var(--ink); resize:none;"></textarea></div>
+
+      <div class="form-section-title">Photos de vos locaux</div>
+      <p class="form-section-hint">Atelier, boutique, véhicule floqué... ça rassure les clients avant de vous contacter.</p>
+      <div class="photo-grid" id="photos-locaux"></div>
+
+      <div class="form-section-title">Photos de vos réalisations</div>
+      <p class="form-section-hint">Avant/après, chantiers terminés — c'est ce qui convainc le plus les clients.</p>
+      <div class="photo-grid" id="photos-realisations"></div>
+
+      <button class="btn-block btn-primary-block" onclick="goTo('screen-plans')" style="margin-top:6px;">Continuer vers les formules</button>
+    </div>
+  </div>
+
+  <!-- ===================== PRO: CHOIX DE FORMULE ===================== -->
+  <div class="screen" id="screen-plans">
+    <div class="pro-topbar">
+      <button class="back-btn" style="position:static;" onclick="goTo('screen-company-profile')">←</button>
+      <h2>Choisissez votre formule</h2>
+    </div>
+    <p style="padding:0 18px; font-size:12.5px; color:var(--ink-soft); margin-top:4px;">Résiliable à tout moment. Facturation mensuelle via Stripe.</p>
+    <div class="plan-list">
+      <div class="plan-card" onclick="selectPlan(this,'Starter','19€')">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">19€<span>/mois</span></div>
+        <ul class="plan-feats">
+          <li>Profil public</li>
+          <li>Visibilité dans la recherche</li>
+          <li>Demandes de devis illimitées</li>
+          <li class="missing">Réservation en ligne</li>
+          <li class="missing">Statistiques de visite</li>
+          <li class="missing">Mise en avant dans les résultats</li>
+        </ul>
+        <div class="plan-upsell">Sur devis uniquement — pas de prise de rendez-vous directe</div>
+      </div>
+
+      <div class="plan-card featured" onclick="selectPlan(this,'Pro','39€')">
+        <span class="plan-badge">Le plus choisi</span>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">39€<span>/mois</span></div>
+        <ul class="plan-feats">
+          <li>Tout Starter, plus :</li>
+          <li>Réservation en ligne + calendrier</li>
+          <li>Statistiques de visite et de contact</li>
+          <li>Fiche client centralisée</li>
+          <li class="missing">Mise en avant prioritaire</li>
+          <li class="missing">Statistiques avancées (taux de conversion)</li>
+        </ul>
+        <div class="plan-upsell">+20€ vs Starter pour transformer plus de demandes en clients</div>
+      </div>
+
+      <div class="plan-card" onclick="selectPlan(this,'Premium','69€')">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">69€<span>/mois</span></div>
+        <ul class="plan-feats">
+          <li>Tout Pro, plus :</li>
+          <li>Mise en avant prioritaire dans la recherche et la carte</li>
+          <li>Badge "Professionnel Premium" sur le profil</li>
+          <li>Statistiques avancées + taux de conversion</li>
+          <li>Support client prioritaire</li>
+        </ul>
+        <div class="plan-upsell">Pour les pros qui veulent maximiser leur visibilité locale</div>
+      </div>
+    </div>
+    <p style="padding:0 18px 4px; font-size:11.5px; color:var(--ink-soft);">Changez ou annulez votre formule à tout moment depuis votre tableau de bord.</p>
+    <div style="padding:4px 18px 24px;">
+      <button class="btn-block btn-primary-block" onclick="goTo('screen-payment')">Continuer</button>
+    </div>
+  </div>
+
+  <!-- ===================== PRO: PAIEMENT (aperçu Stripe) ===================== -->
+  <div class="screen" id="screen-payment">
+    <div class="pro-topbar">
+      <button class="back-btn" style="position:static;" onclick="goTo('screen-plans')">←</button>
+      <h2>Paiement</h2>
+    </div>
+    <div class="pay-summary">
+      <div class="pay-summary-row"><span>Formule <b id="pay-plan-name">Pro</b></span><span id="pay-plan-price">39€/mois</span></div>
+      <div class="pay-summary-row"><span>Engagement</span><span>Sans engagement</span></div>
+      <div class="pay-summary-row total"><span>Total aujourd'hui</span><span id="pay-plan-total">39€</span></div>
+    </div>
+    <div class="pay-form">
+      <div class="field"><label>Numéro de carte</label><input placeholder="1234 5678 9012 3456"></div>
+      <div class="card-row">
+        <div class="field"><label>Expiration</label><input placeholder="MM/AA"></div>
+        <div class="field"><label>CVC</label><input placeholder="123"></div>
+      </div>
+      <div class="field"><label>Nom sur la carte</label><input placeholder="Nom du titulaire"></div>
+      <button class="btn-block btn-primary-block" onclick="paySuccess()">Payer et activer mon compte</button>
+      <div class="stripe-badge">🔒 Paiement sécurisé propulsé par <b>Stripe</b></div>
+    </div>
+  </div>
+
+  <!-- ===================== PRO: TABLEAU DE BORD (aperçu) ===================== -->
+  <div class="screen" id="screen-dashboard">
+    <div class="pro-topbar">
+      <button class="back-btn" style="position:static;" onclick="goTo('screen-login')">←</button>
+      <h2>Tableau de bord</h2>
+    </div>
+    <div class="dash-hero">
+      <div class="sub">Abonnement actif</div>
+      <div class="amt" id="dash-plan">Plan Pro · 39€/mois</div>
+    </div>
+    <div class="dash-stats">
+      <div class="dash-stat"><div class="num">0</div><div class="lbl">Vues profil</div></div>
+      <div class="dash-stat"><div class="num">0</div><div class="lbl">Demandes</div></div>
+      <div class="dash-stat"><div class="num">–</div><div class="lbl">Note moyenne</div></div>
+    </div>
+    <p style="padding:0 18px; font-size:12.5px; color:var(--ink-soft);">Retrouvez ici vos demandes de devis, votre calendrier et vos clients.</p>
+    <div style="padding:14px 18px 24px;">
+      <button class="btn-block btn-primary-block" onclick="goTo('screen-calendar')">📅 Voir mon calendrier</button>
+    </div>
+  </div>
+
+  <!-- ===================== PRO: CALENDRIER ===================== -->
+  <div class="screen" id="screen-calendar">
+    <div class="pro-topbar">
+      <button class="back-btn" style="position:static;" onclick="goTo('screen-dashboard')">←</button>
+      <h2>Mon calendrier</h2>
+    </div>
+    <p style="padding:0 18px; font-size:12.5px; color:var(--ink-soft); margin-top:4px;">Les créneaux <span class="booking-tag site" style="margin:0 2px;">Réservé en ligne</span> viennent du site. Ajoutez vous-même les rendez-vous pris par téléphone ou sur place.</p>
+
+    <div class="cal-month-nav">
+      <button onclick="changeMonth(-1)">‹</button>
+      <div id="cal-month-label">—</div>
+      <button onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+
+    <div class="cal-selected-label" id="cal-selected-label">—</div>
+    <div class="cal-list" id="cal-list"></div>
+
+    <div class="cal-fab">
+      <button class="btn-block btn-primary-block" onclick="openBookingModal()">+ Nouveau rendez-vous</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-sheet">
+    <h3>Demander un devis</h3>
+    <p class="sub" id="modal-sub"></p>
+    <textarea placeholder="Décrivez votre besoin (ex : fuite sous l'évier depuis hier soir)"></textarea>
+    <input placeholder="Votre ville ou code postal">
+    <button class="btn-primary" style="width:100%;" onclick="submitRequest()">Envoyer la demande</button>
+    <button class="modal-close" onclick="closeModal()">Annuler</button>
+  </div>
+</div>
+
+<script>
+const pros = [
+  {name:"HL Plomberie", trade:"plomberie", job:"Plombier", ville:"Besançon", addr:"5 rue Paul Gauguin, 25000 Besançon", rating:"5.0", reviews:172, phone:"07 45 08 90 80", hours:"Ouvert 24h/24, 7j/7", lat:47.2177, lng:5.9771, pid:"ChIJiS6w33MDfSgRaIQPk0YeX8E"},
+  {name:"FA2I Plomberie Chauffage", trade:"plomberie", job:"Plombier chauffagiste", ville:"Besançon", addr:"19 rue de Champagne, 25000 Besançon", rating:"4.8", reviews:170, phone:"06 72 65 71 51", hours:"Ouvert 24h/24, 7j/7", lat:47.2247, lng:5.9747, pid:"ChIJ6-tZfI1jjUcRDCSrdnZ6B5o"},
+  {name:"Kristian Sendula", trade:"plomberie", job:"Plombier chauffagiste", ville:"Besançon", addr:"6b rue Elisée Reclus, 25000 Besançon", rating:"4.8", reviews:40, phone:"07 43 50 22 59", hours:"Lun–Ven 7h–18h", lat:47.2597, lng:6.0114, pid:"ChIJk2QVOzZjjUcRjhIGQTP6zj0"},
+  {name:"S Lyn plombier", trade:"plomberie", job:"Plombier", ville:"Montbéliard", addr:"7 rue Jussieu, 25200 Montbéliard", rating:"5.0", reviews:101, phone:"06 99 75 74 92", hours:"Ouvert 24h/24, 7j/7", lat:47.5197, lng:6.8060, pid:"ChIJ-bqEk6AXkkcRxedmVZgXitU"},
+  {name:"KDPM Plomberie Chauffage", trade:"plomberie", job:"Plombier chauffagiste", ville:"Pontarlier", addr:"10D rue Arago, 25300 Pontarlier", rating:"5.0", reviews:149, phone:"06 51 13 38 52", hours:"Lun–Ven 8h–19h", lat:46.9134, lng:6.3434, pid:"ChIJ3wC_X0a9jUcRAN7pSjFezLo"},
+  {name:"YNB Plomberie", trade:"plomberie", job:"Plombier chauffagiste", ville:"Pontarlier", addr:"1 rue Eugène Droz, 25300 Pontarlier", rating:"4.9", reviews:77, phone:"07 67 94 51 04", hours:"Lun–Sam 7h30–18h", lat:46.9089, lng:6.3489, pid:"ChIJj96ZJBW9jUcRIszhljNdDKo"},
+  {name:"Scalabrino Emmanuel", trade:"plomberie", job:"Plombier chauffagiste", ville:"Montlebon", addr:"3 rue de Baillé, 25500 Montlebon", rating:"4.9", reviews:13, phone:"06 98 66 15 41", hours:"Lun–Ven 8h–19h", lat:47.0340, lng:6.6009, pid:"ChIJdWaSS33sjUcR8Vuvz0lZf-c"},
+  {name:"Mazzotti Sarl", trade:"plomberie", job:"Plombier", ville:"Morteau", addr:"3 rue du Moulin Gresot, 25500 Morteau", rating:"4.3", reviews:26, phone:"03 81 67 04 14", hours:"Horaires non renseignés", lat:47.0603, lng:6.6117, pid:"ChIJZ_cyglPsjUcRST8w9J99XjI"},
+  {name:"Gauthier Electricité", trade:"electricite", job:"Électricien", ville:"Besançon", addr:"17 rue du Tunnel, 25000 Besançon", rating:"5.0", reviews:93, phone:"07 69 31 21 31", hours:"Lun–Ven 7h30–19h · Sam 7h30–17h", lat:47.2549, lng:6.0192, pid:"ChIJAQAcfeFijUcRU90yLnf7sQY"},
+  {name:"CM Concept Électricité", trade:"electricite", job:"Électricien", ville:"Besançon", addr:"22 rue de Trey, 25000 Besançon", rating:"4.9", reviews:63, phone:"06 52 70 91 36", hours:"Ouvert 24h/24, 7j/7", lat:47.2536, lng:6.0206, pid:"ChIJaWhc28_FkQERFdN2R8_M1qA"},
+  {name:"Electricité Raymond", trade:"electricite", job:"Électricien", ville:"Besançon", addr:"26 rue des Brosses, 25000 Besançon", rating:"4.6", reviews:80, phone:"06 62 38 38 59", hours:"Ouvert 24h/24, 7j/7", lat:47.2478, lng:6.0141, pid:"ChIJfzLqhBxjjUcRQbjGYCYujf4"},
+  {name:"SAMELEC", trade:"electricite", job:"Électricien", ville:"Grand-Charmont", addr:"Rue du Stade, 25200 Grand-Charmont", rating:"5.0", reviews:50, phone:"06 71 39 20 09", hours:"Ouvert 24h/24, 7j/7", lat:47.5299, lng:6.8175, pid:"ChIJn2neaBkXkkcRHGtJxVqKA2A"},
+  {name:"B2R Elec", trade:"electricite", job:"Électricien", ville:"Montbéliard", addr:"31 rue Emile Oustalet, 25200 Montbéliard", rating:"5.0", reviews:11, phone:"07 67 18 27 24", hours:"Lun–Ven 8h30–18h30", lat:47.5178, lng:6.8040, pid:"ChIJg5RZPvwXkkcR-5hgNfgTjw8"},
+  {name:"AC électricité", trade:"electricite", job:"Électricien", ville:"Pontarlier", addr:"13 rue Bernard Palissy, 25300 Pontarlier", rating:"4.9", reviews:31, phone:"06 72 09 98 23", hours:"Lun–Ven 8h–12h / 13h–17h", lat:46.8893, lng:6.3343, pid:"ChIJDSBDOz69jUcRuPnP_AeTZfI"},
+  {name:"Switch Elec 25", trade:"electricite", job:"Électricien", ville:"Pontarlier", addr:"8 rue des Longs Traits, 25300 Pontarlier", rating:"5.0", reviews:6, phone:"06 24 58 75 18", hours:"Lun–Ven 8h–17h", lat:46.9202, lng:6.3404, pid:"ChIJw_WID1mtwKsR2M_W5GTSEic"},
+  {name:"Electr'Haut-Doubs", trade:"electricite", job:"Électricien", ville:"Villers-le-Lac", addr:"5 rue du Musée, 25130 Villers-le-Lac", rating:"4.7", reviews:14, phone:"07 82 48 45 53", hours:"Lun–Jeu 8h–19h · Ven 8h–17h · Sam 10h–16h", lat:47.0583, lng:6.6695, pid:"ChIJnYakt4PvjUcRdiP_XpG51bs"}
+].map(p=>Object.assign(p,{initial:p.name[0].toUpperCase(), tag:"devis"}));
+
+const servicesByTrade = {
+  plomberie:["Dépannage fuite","Chauffage / chaudière","Salle de bain et sanitaires","Chauffe-eau"],
+  electricite:["Dépannage électrique","Mise aux normes du tableau","Installation et rénovation","Borne de recharge"]
+};
+let currentFilter = 'all';
+let currentPro = null;
+function mapsUrl(p){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name)+'&query_place_id='+p.pid; }
+
+function renderList(){
+  const f = pros.map((p,i)=>({p,i})).filter(x=>currentFilter==='all'||x.p.trade===currentFilter);
+  document.getElementById('results-count').textContent = f.length+' professionnels dans le Doubs · données Google Maps';
+  document.getElementById('pro-list').innerHTML = f.map(({p,i})=>`
+    <div class="pro-row" onclick="openProfile(${i})">
+      <div class="pro-avatar">${p.initial}</div>
+      <div class="pro-info">
+        <div class="pro-name">${p.name}</div>
+        <div class="pro-job">${p.job} · ${p.ville}</div>
+        <div class="pro-meta"><span class="stars">★ ${p.rating}</span><span>(${p.reviews} avis)</span></div>
+        <span class="pro-tag tag-devis">Sur devis</span>
+      </div>
+      <div class="chevron">›</div>
+    </div>`).join('');
+  renderMap(f);
+}
+const GOOGLE_MAPS_API_KEY = ''; // <-- colle ici ta clé Google Maps JavaScript API
+let gmap=null, gmarkers=[], gmapsReady=false;
+function loadGoogleMaps(){
+  if(!GOOGLE_MAPS_API_KEY) return;
+  const sc=document.createElement('script');
+  sc.src='https://maps.googleapis.com/maps/api/js?key='+GOOGLE_MAPS_API_KEY+'&callback=initGMap&loading=async';
+  sc.async=true; document.head.appendChild(sc);
+}
+function initGMap(){
+  gmapsReady=true;
+  document.getElementById('map-svg').style.display='none';
+  const el=document.getElementById('gmap'); el.style.display='block';
+  gmap=new google.maps.Map(el,{center:{lat:47.1,lng:6.3},zoom:8,mapTypeControl:false,streetViewControl:false,fullscreenControl:false});
+  renderList();
+}
+function fitGMap(){
+  if(!gmapsReady||!gmarkers.length) return;
+  google.maps.event.trigger(gmap,'resize');
+  const b=new google.maps.LatLngBounds();
+  gmarkers.forEach(m=>b.extend(m.getPosition()));
+  gmap.fitBounds(b,40);
+}
+function renderGMap(f){
+  gmarkers.forEach(m=>m.setMap(null)); gmarkers=[];
+  f.forEach(({p,i})=>{
+    const m=new google.maps.Marker({map:gmap,position:{lat:p.lat,lng:p.lng},title:p.name,
+      icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:p.trade==='plomberie'?'#2438D6':'#D9A62B',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+    m.addListener('click',()=>openMapSheet(i));
+    gmarkers.push(m);
+  });
+  fitGMap();
+}
+function renderMap(f){
+  if(gmapsReady){ renderGMap(f); return; }
+  const svg = document.getElementById('map-svg');
+  if(!svg) return;
+  let h = '<rect width="400" height="300" fill="#E8EAF7"/>';
+  f.forEach(({p,i})=>{
+    const x = 20 + (p.lng-5.85)/(6.95-5.85)*360;
+    const y = 280 - (p.lat-46.85)/(47.60-46.85)*260;
+    const c = p.trade==='plomberie' ? '#2438D6' : '#D9A62B';
+    h += `<g style="cursor:pointer" onclick="openMapSheet(${i})"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${c}" stroke="#fff" stroke-width="1.5"/></g>`;
+  });
+  h += '<g font-family="Inter" font-size="10" fill="#5A5F80"><text x="10" y="292">● Plomberie</text><text x="90" y="292" fill="#D9A62B">● Électricité</text></g>';
+  svg.innerHTML = h;
+}
+renderList();
+
+let chosenRole = 'client';
+function renderPhotoGrid(containerId, max){
+  const el = document.getElementById(containerId);
+  function draw(){
+    const count = parseInt(el.dataset.count || 0);
+    let html = '';
+    for(let i=0;i<count;i++){
+      html += `<div class="photo-slot filled"><span class="remove" onclick="event.stopPropagation();removePhoto('${containerId}')">✕</span>📷</div>`;
+    }
+    if(count < max){
+      html += `<div class="photo-slot" onclick="addPhoto('${containerId}')"><span class="plus">+</span>Ajouter</div>`;
+    }
+    el.innerHTML = html;
+  }
+  el.dataset.count = 0;
+  el._draw = draw;
+  el._max = max;
+  draw();
+}
+function addPhoto(containerId){
+  const el = document.getElementById(containerId);
+  let count = parseInt(el.dataset.count || 0);
+  if(count >= el._max) return;
+  count++;
+  el.dataset.count = count;
+  el._draw();
+  showToast('Photo ajoutée');
+}
+function removePhoto(containerId){
+  const el = document.getElementById(containerId);
+  let count = parseInt(el.dataset.count || 0);
+  count = Math.max(0, count-1);
+  el.dataset.count = count;
+  el._draw();
+}
+renderPhotoGrid('photos-locaux', 6);
+renderPhotoGrid('photos-realisations', 9);
+
+/* ===== CALENDRIER (vue mensuelle complète) ===== */
+const calHours = ['9h00','10h00','11h00','14h00','15h00','16h00','17h00'];
+const moisNoms = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const jourNoms = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+const today = new Date();
+let viewYear = today.getFullYear();
+let viewMonth = today.getMonth();
+function pad2(n){ return n < 10 ? '0'+n : ''+n; }
+function dateKey(y,m,d){ return y+'-'+pad2(m+1)+'-'+pad2(d); }
+let selectedDateKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+// bookings[dateKey][heure] = {client, service, source}
+let bookings = {};
+bookings[selectedDateKey] = {};
+
+function changeMonth(delta){
+  viewMonth += delta;
+  if(viewMonth < 0){ viewMonth = 11; viewYear--; }
+  if(viewMonth > 11){ viewMonth = 0; viewYear++; }
+  renderCalGrid();
+}
+
+function renderCalGrid(){
+  const label = document.getElementById('cal-month-label');
+  const grid = document.getElementById('cal-grid');
+  if(!label || !grid) return;
+
+  label.textContent = moisNoms[viewMonth] + ' ' + viewYear;
+
+  const firstOfMonth = new Date(viewYear, viewMonth, 1);
+  let startOffset = firstOfMonth.getDay() - 1; // Lundi = 0
+  if(startOffset < 0) startOffset = 6;
+  const daysInMonth = new Date(viewYear, viewMonth+1, 0).getDate();
+  const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+  let cells = [];
+  for(let i=0;i<startOffset;i++){
+    cells.push({num: daysInPrevMonth - startOffset + i + 1, outside:true});
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    cells.push({num:d, outside:false, y:viewYear, m:viewMonth});
+  }
+  while(cells.length % 7 !== 0 || cells.length < 42){
+    const nextIdx = cells.length - startOffset - daysInMonth + 1;
+    cells.push({num: nextIdx, outside:true});
+    if(cells.length >= 42) break;
+  }
+
+  const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+  grid.innerHTML = jourNoms.map(j=>`<div class="cal-dow">${j}</div>`).join('') +
+    cells.map(c=>{
+      if(c.outside){
+        return `<div class="cal-day-cell outside">${c.num}</div>`;
+      }
+      const key = dateKey(c.y, c.m, c.num);
+      const hasBooking = bookings[key] && Object.keys(bookings[key]).length;
+      const isToday = key === todayKey;
+      const isSelected = key === selectedDateKey;
+      return `<div class="cal-day-cell ${isToday?'today':''} ${isSelected?'selected':''}" onclick="selectDate('${key}')">
+        ${c.num}
+        <span class="cal-dot" style="visibility:${hasBooking?'visible':'hidden'}"></span>
+      </div>`;
+    }).join('');
+}
+
+function selectDate(key){
+  selectedDateKey = key;
+  const [y,m] = key.split('-').map(Number);
+  viewYear = y; viewMonth = m-1;
+  renderCalGrid();
+  renderCalList();
+}
+
+function formatSelectedLabel(){
+  const [y,m,d] = selectedDateKey.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  const joursLongs = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  return joursLongs[dt.getDay()] + ' ' + d + ' ' + moisNoms[m-1].toLowerCase();
+}
+
+function renderCalList(){
+  const titleEl = document.getElementById('cal-selected-label');
+  const el = document.getElementById('cal-list');
+  if(!el) return;
+  if(titleEl) titleEl.textContent = formatSelectedLabel();
+
+  const dayBookings = bookings[selectedDateKey] || {};
+  el.innerHTML = calHours.map(h=>{
+    const b = dayBookings[h];
+    if(b){
+      const tagClass = b.source === 'site' ? 'site' : 'manuel';
+      const tagLabel = b.source === 'site' ? 'Réservé en ligne' : 'Ajouté manuellement';
+      return `<div class="cal-slot">
+        <div class="cal-slot-time">${h}</div>
+        <div class="cal-slot-content">
+          <div class="cal-slot-booked">
+            <div>
+              <div class="client">${b.client}</div>
+              <div class="service">${b.service}</div>
+              <span class="booking-tag ${tagClass}">${tagLabel}</span>
+            </div>
+            <button class="cal-remove" onclick="removeBooking('${h}')">✕</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    return `<div class="cal-slot">
+      <div class="cal-slot-time">${h}</div>
+      <div class="cal-slot-content">
+        <div class="cal-slot-empty" onclick="openBookingModal('${h}')"><span>+</span> Disponible — ajouter un rendez-vous</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function removeBooking(h){
+  if(bookings[selectedDateKey]) delete bookings[selectedDateKey][h];
+  renderCalGrid();
+  renderCalList();
+}
+
+function openBookingModal(prefillHour){
+  document.getElementById('bk-name').value = '';
+  document.getElementById('bk-phone').value = '';
+  document.getElementById('bk-service').value = '';
+  document.getElementById('bk-time').value = prefillHour || '';
+  const sub = document.getElementById('bk-date-sub');
+  if(sub) sub.textContent = 'Le ' + formatSelectedLabel();
+  document.getElementById('modal-booking').classList.add('show');
+}
+function closeBookingModal(){ document.getElementById('modal-booking').classList.remove('show'); }
+
+function saveBooking(){
+  const name = document.getElementById('bk-name').value.trim();
+  const service = document.getElementById('bk-service').value.trim();
+  const time = document.getElementById('bk-time').value.trim();
+  if(!name || !time){ showToast("Merci d'indiquer au moins le nom et l'heure"); return; }
+  if(!bookings[selectedDateKey]) bookings[selectedDateKey] = {};
+  bookings[selectedDateKey][time] = { client:name, service: service || 'Rendez-vous', source:'manuel' };
+  closeBookingModal();
+  renderCalGrid();
+  renderCalList();
+  showToast('Rendez-vous ajouté à votre calendrier');
+}
+
+renderCalGrid();
+renderCalList();
+
+function chooseRole(r){
+  chosenRole = r;
+  document.getElementById('role-client').classList.toggle('chosen', r==='client');
+  document.getElementById('role-pro').classList.toggle('chosen', r==='pro');
+}
+function loginAs(){
+  pendingDestination = chosenRole === 'client' ? 'screen-search' : 'screen-company-profile';
+  goTo('screen-2fa');
+  setTimeout(()=>{ const first = document.querySelector('.twofa-code input'); if(first) first.focus(); }, 50);
+}
+
+let pendingDestination = 'screen-search';
+function autoAdvance(el){
+  if(el.value.length >= 1){
+    const next = el.nextElementSibling;
+    if(next && next.tagName === 'INPUT') next.focus();
+  }
+}
+function confirmTwoFA(){
+  const inputs = document.querySelectorAll('.twofa-code input');
+  let allFilled = true;
+  inputs.forEach(i=>{ if(!i.value) allFilled = false; });
+  if(!allFilled){
+    showToast('Merci de saisir les 6 chiffres du code');
+    return;
+  }
+  goTo(pendingDestination);
+  showToast('Identité vérifiée avec succès');
+}
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function setView(v){
+  document.getElementById('btn-list-view').classList.toggle('active', v==='list');
+  document.getElementById('btn-map-view').classList.toggle('active', v==='map');
+  document.getElementById('view-list').style.display = v==='list' ? 'block':'none';
+  document.getElementById('view-map').style.display = v==='map' ? 'block':'none';
+  if(v==='map') setTimeout(fitGMap,50);
+}
+
+function openMapSheet(i){
+  const p = pros[i];
+  const sheet = document.getElementById('map-sheet');
+  sheet.innerHTML = `
+    <div class="pro-avatar">${p.initial}</div>
+    <div class="pro-info" style="flex:1">
+      <div class="pro-name">${p.name}</div>
+      <div class="pro-job">${p.job} · ${p.ville}</div>
+      <div class="pro-meta"><span class="stars">★ ${p.rating}</span><span>(${p.reviews} avis)</span></div>
+    </div>
+    <button class="btn-secondary" style="flex:none; padding:8px 12px;" onclick="openProfile(${i})">Voir</button>`;
+  sheet.classList.add('show');
+}
+
+function openProfile(i){
+  const p = pros[i];
+  currentPro = p;
+  document.getElementById('p-name').textContent = p.name;
+  document.getElementById('p-job').textContent = p.job;
+  document.getElementById('p-zone').textContent = 'Basé à '+p.ville;
+  document.getElementById('p-rating').textContent = '★ '+p.rating;
+  document.getElementById('p-reviews').textContent = '('+p.reviews+' avis Google)';
+  document.getElementById('p-desc').textContent = p.job+' à '+p.ville+'. Note de '+p.rating+'/5 sur '+p.reviews+' avis Google.';
+  document.getElementById('p-hours').textContent = p.hours;
+  document.getElementById('p-addr').innerHTML = `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.name+', '+p.addr)}&destination_place_id=${p.pid}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:none;">${p.addr} ↗</a>`;
+  const ph = document.getElementById('p-phone');
+  ph.textContent = p.phone; ph.href = 'tel:'+p.phone.replace(/\s/g,'');
+  document.getElementById('p-services').innerHTML = servicesByTrade[p.trade].map(s=>`<div class="service-row"><div class="service-name">${s}</div><div class="service-price">Sur devis</div></div>`).join('');
+  document.getElementById('tab-avis').innerHTML = `<div class="review"><div class="review-top"><span class="review-name">Note Google Maps</span><span class="stars">★ ${p.rating}</span></div><p class="review-text">${p.reviews} avis publiés sur Google Maps.</p><p class="review-text"><a href="${mapsUrl(p)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">Lire les avis sur Google Maps</a></p></div>`;
+  document.getElementById('modal-sub').textContent = 'à '+p.name+' · '+p.job;
+  goTo('screen-profile');
+  setTab('presentation');
+}
+function callPro(){ if(currentPro) window.location.href = 'tel:'+currentPro.phone.replace(/\s/g,''); }
+
+function setTab(t){
+  const names = ['presentation','services','avis'];
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active', names[i]===t));
+  document.querySelectorAll('.tab-panel').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+}
+
+function openModal(){document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function submitRequest(){ closeModal(); showToast('Demande envoyée au professionnel'); }
+
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    renderList();
+  });
+});
+
+let currentPlan = {name:'Pro', price:'39€'};
+function selectPlan(el, name, price){
+  document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('featured-selected'));
+  currentPlan = {name, price};
+}
+function goToPaymentPrep(){
+  document.getElementById('pay-plan-name').textContent = currentPlan.name;
+  document.getElementById('pay-plan-price').textContent = currentPlan.price+'/mois';
+  document.getElementById('pay-plan-total').textContent = currentPlan.price;
+}
+document.addEventListener('click', (e)=>{
+  if(e.target.matches('.pro-topbar ~ div .btn-primary-block') || (e.target.textContent==='Continuer')){
+    goToPaymentPrep();
+  }
+});
+function paySuccess(){
+  document.getElementById('dash-plan').textContent = 'Plan '+currentPlan.name+' · '+currentPlan.price+'/mois';
+  goTo('screen-dashboard');
+  showToast('Paiement validé — compte professionnel activé');
+}
+
+loadGoogleMaps();
+
+function showToast(msg){
+  msg = msg || 'Recherche mise à jour';
+  let t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10132B;color:#fff;padding:10px 16px;border-radius:8px;font-size:12.5px;z-index:30;max-width:80%;text-align:center;';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2200);
+}
+</script>
+<div class="modal-overlay" id="modal-booking">
+  <div class="modal-sheet">
+    <h3>Nouveau rendez-vous</h3>
+    <p class="sub" id="bk-date-sub">Pour un client qui vous a contacté par un autre moyen</p>
+    <input placeholder="Nom du client" id="bk-name">
+    <input placeholder="Téléphone (optionnel)" id="bk-phone">
+    <input placeholder="Service (ex : Débouchage canalisation)" id="bk-service">
+    <div style="display:flex; gap:10px;">
+      <input placeholder="Heure (ex : 14h00)" id="bk-time" style="flex:1;">
+      <select id="bk-source" class="field-select" style="flex:1;">
+        <option value="manuel">Téléphone / Sur place</option>
+        <option value="manuel">Autre plateforme</option>
+      </select>
+    </div>
+    <button class="btn-primary" style="width:100%;" onclick="saveBooking()">Ajouter au calendrier</button>
+    <button class="modal-close" onclick="closeBookingModal()">Annuler</button>
+  </div>
+</div>
+
+</body>
+</html>
